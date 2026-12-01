@@ -1,0 +1,7 @@
+# WA2SimpleX v0.3.1-dev.1 resilience preview
+
+**Not deployable.** Isolated prototype only. The running VPS variant includes changes not present on main. Do not overwrite its image, session or routing data. No production credentials or data are included.
+
+Run `cd preview/resilience && npm test` with Node.js >=22.13. No external dependencies. Nine isolated tests cover version selection/cache, throttled 405 lookup, offline fallback, jitter, durable text outbox, deduplication, safe retries, crash quarantine, readiness and notifications. HTTP status tests use a mock response; no real messenger or Express integration is exercised.
+
+Integration requirements: inject Baileys version lookups, confirm only on socket open, reject on 405, guard stop/generation after async lookup, maintain one reconnect timer, and never auto-relink permanent logout. Cache under the private persistent data directory. Wire readiness independently from liveness. Use separate outbound workers per destination and stable event IDs; only retry when dispatch is proven not to have happened. Uncertain deliveries require operator review. Media, routing revalidation, retention, capacity management and authorization of operator actions remain open. Incident monitor requires one non-overlapping poller; queue alerts to the authorized control chat independently of WhatsApp. Keep monitoring private. Compare against production source, run integration tests and validate backup/rollback before publishing an image. Never run copied live sessions concurrently.
